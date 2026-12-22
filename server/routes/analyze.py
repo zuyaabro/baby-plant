@@ -44,8 +44,6 @@ def analyze_plant(image: UploadFile = File(...)):
             detail="Image processing failed"
         )
     
-    print(f"Original size: {len(image_bytes)} bytes")
-    print(f"Processed size: {len(processed_image)} bytes")
     return {
         "status": "uncertain",
         "plant": None,
