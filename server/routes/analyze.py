@@ -34,7 +34,15 @@ def analyze_plant(image: UploadFile = File(...)):
             status_code=400,
             detail="Invalid, corrupted or unsupported image"
         )
-    processed_image = preprocess_image(image_bytes)
+        
+    try:
+        processed_image = preprocess_image(image_bytes)
+    except OSError as error:
+        print(f"Error with image {error}")
+        raise HTTPException(
+            status_code=500,
+            detail="Image processing failed"
+        )
     
     print(f"Original size: {len(image_bytes)} bytes")
     print(f"Processed size: {len(processed_image)} bytes")
