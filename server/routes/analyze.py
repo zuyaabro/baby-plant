@@ -3,6 +3,7 @@ from schemas.plant import AnalysisResponse
 from utils.image_processing import preprocess_image
 from utils.image_validation import validate_content_type, validate_image_contents, MAX_FILE_SIZE
 from services.plant_analyzer import analyze_plant_image
+from google.genai import errors
 
 router = APIRouter()
 
@@ -45,6 +46,22 @@ def analyze_plant(image: UploadFile = File(...)):
             detail="Image processing failed"
         )
     
-    return analyze_plant_image(processed_image)
-    
-    
+    try:
+        return analyze_plant_image(processed_image)
+    except ValueError:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to process the AI response"
+        )     
+    except errors.APIError as error:
+        print(error.code)
+        if error.code == 429:
+            raise HTTPException(
+                status_code=429,
+                detail="AI usage limit reached. Please try again later."
+            )
+
+        raise HTTPException(
+            status_code=502,
+            detail="AI service is temporarily unavailable."
+        )
