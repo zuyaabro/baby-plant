@@ -2,6 +2,7 @@ from fastapi import APIRouter, UploadFile, File,  HTTPException
 from schemas.plant import AnalysisResponse
 from utils.image_processing import preprocess_image
 from utils.image_validation import validate_content_type, validate_image_contents, MAX_FILE_SIZE
+from services.plant_analyzer import analyze_plant_image
 
 router = APIRouter()
 
@@ -44,11 +45,6 @@ def analyze_plant(image: UploadFile = File(...)):
             detail="Image processing failed"
         )
     
-    return {
-        "status": "uncertain",
-        "plant": None,
-        "message": "Plant analysis endpoint working", 
-    }
-    
+    return analyze_plant_image(processed_image)
     
     
