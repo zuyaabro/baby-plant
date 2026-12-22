@@ -1,14 +1,13 @@
 from fastapi import APIRouter, UploadFile, File,  HTTPException
 from schemas.plant import AnalysisResponse
-from utils.image_validation import validate_content_type, validate_image_contents, validate_image_size, MAX_FILE_SIZE
+from utils.image_processing import preprocess_image
+from utils.image_validation import validate_content_type, validate_image_contents, MAX_FILE_SIZE
 
 router = APIRouter()
 
 @router.post("/api/analyze", response_model=AnalysisResponse)
 def analyze_plant(image: UploadFile = File(...)):
-    print(f"Image filename {image.filename}")
     print(f"Image Content Type {image.content_type}")
-    print(f"Image size {image.size}")
 
     if not validate_content_type(image.content_type):
         raise HTTPException(
@@ -35,7 +34,10 @@ def analyze_plant(image: UploadFile = File(...)):
             status_code=400,
             detail="Invalid, corrupted or unsupported image"
         )
-        
+    processed_image = preprocess_image(image_bytes)
+    
+    print(f"Original size: {len(image_bytes)} bytes")
+    print(f"Processed size: {len(processed_image)} bytes")
     return {
         "status": "uncertain",
         "plant": None,
