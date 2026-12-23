@@ -1,0 +1,23 @@
+@use "./variables" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  margin: 0;
+  background-color: $color-cream;
+  color: $color-forest;
+  font-family: monospace, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}

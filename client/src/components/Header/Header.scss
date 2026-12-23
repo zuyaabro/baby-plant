@@ -1,0 +1,14 @@
+@use "../../styles/typography" as *;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  h1 {
+    font-family: $font-heading;
+    font-size: 4rem;
+    font-weight: 400;
+  }
+}
