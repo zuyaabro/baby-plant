@@ -1,8 +1,6 @@
-# Baby Plant 🌱
+# Baby Plant
 
-Baby Plant is an AI-powered houseplant identification and care application.
-Users can upload a photograph of a plant to learn about its species,
-characteristics, and how to care for it.
+A houseplant identification app.
 
 The idea came from the plant's around my house. I wanted to learn how to take care of them better, making instructions easy and accessible.
 
