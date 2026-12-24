@@ -20,13 +20,16 @@ The idea came from the plant's around my house. I wanted to learn how to take ca
 
 ## Screenshots
 
-### Uploading a Plant Image
-
-![Analyzing an uploaded plant](docs/screenshots/plantImage.png)
-
-### Plant Identification Results
-
-![Plant identification results](docs/screenshots/results.png)
+<table>
+  <tr>
+    <th>Uploading a Plant Image</th>
+    <th>Plant Identification Results</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/plantImage.png" width="400" alt="Plant upload"></td>
+    <td><img src="docs/screenshots/results.png" width="400" alt="Plant identification results"></td>
+  </tr>
+</table>
 
 ## Tech Stack
 
