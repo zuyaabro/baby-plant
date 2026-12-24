@@ -1,5 +1,7 @@
 import "./ImageUpload.scss";
 import { useState, useEffect, useRef } from "react";
+import type { AnalysisResponse } from "../../types/plant";
+import PlantResult from "../PlantResult/PlantResult";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -11,6 +13,9 @@ function ImageUpload() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState<AnalysisResponse | null>(
+    null,
+  );
 
   useEffect(() => {
     return () => {
@@ -25,6 +30,7 @@ function ImageUpload() {
 
     setError(null);
     setPreviewUrl(null);
+    setAnalysisResult(null);
 
     if (!file) {
       setSelectedFile(null);
@@ -54,8 +60,6 @@ function ImageUpload() {
 
     setSelectedFile(file);
     setPreviewUrl(URL.createObjectURL(file));
-
-    setSelectedFile(file);
   };
 
   const handleReset = () => {
@@ -66,6 +70,8 @@ function ImageUpload() {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+
+    setAnalysisResult(null);
   };
 
   const handleAnalyze = async () => {
@@ -74,6 +80,7 @@ function ImageUpload() {
     }
 
     setError(null);
+    setAnalysisResult(null);
     setIsAnalyzing(true);
 
     const formData = new FormData();
@@ -86,10 +93,22 @@ function ImageUpload() {
       });
 
       const data = await response.json();
-      console.log(data);
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : "Unable to analyze plant.",
+        );
+      }
+
+      setAnalysisResult(data);
     } catch (error) {
-      setError("Unable to analyze plant. Please try again.");
-      console.error(error);
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to analyze plant. Please try again.",
+      );
     } finally {
       setIsAnalyzing(false);
     }
@@ -105,8 +124,8 @@ function ImageUpload() {
         type="file"
         accept="image/jpeg,image/png,image/webp"
         onChange={handleFileChange}
+        disabled={isAnalyzing}
       />
-      {selectedFile !== null && <p>{selectedFile.name}</p>}
       {error !== null && (
         <p className="hero__error" role="alert">
           {error}
@@ -119,15 +138,23 @@ function ImageUpload() {
           alt="Selected plant for analysis"
         />
       )}
+      {analysisResult &&
+        analysisResult.status === "identified" &&
+        analysisResult.plant !== null && (
+          <PlantResult plant={analysisResult.plant} />
+        )}
+      {analysisResult && analysisResult.status !== "identified" && (
+        <p role="status">{analysisResult.message}</p>
+      )}
       <button
         type="button"
         disabled={isAnalyzing || !selectedFile}
         onClick={handleAnalyze}
       >
-        Analyze Plant
+        {isAnalyzing ? "Analyzing Plant..." : "Analyze Plant"}
       </button>
       {selectedFile !== null && (
-        <button type="button" onClick={handleReset}>
+        <button type="button" onClick={handleReset} disabled={isAnalyzing}>
           Remove Image
         </button>
       )}

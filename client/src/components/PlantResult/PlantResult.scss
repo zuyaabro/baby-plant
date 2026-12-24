@@ -1,0 +1,38 @@
+@use "../../styles/variables" as *;
+
+.plant-result {
+  width: 100%;
+  max-width: 750px;
+  background-color: $color-white;
+  border: 6px solid $color-pistachio;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: left;
+
+  &__care-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__care-card {
+    background-color: $color-pistachio;
+    border-radius: 1rem;
+    padding: 1.25rem;
+
+    h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: rgb(175, 35, 56);
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+    }
+  }
+}
