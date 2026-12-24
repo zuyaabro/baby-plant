@@ -20,10 +20,6 @@ The idea came from the plant's around my house. I wanted to learn how to take ca
 
 ## Screenshots
 
-### Homepage
-
-![Baby Plant homepage](docs/screenshots/homepage.png)
-
 ### Uploading a Plant Image
 
 ![Analyzing an uploaded plant](docs/screenshots/plantImage.png)
@@ -31,8 +27,6 @@ The idea came from the plant's around my house. I wanted to learn how to take ca
 ### Plant Identification Results
 
 ![Plant identification results](docs/screenshots/results.png)
-
-![Plant care instructions](docs/screenshots/results2.png)
 
 ## Tech Stack
 
