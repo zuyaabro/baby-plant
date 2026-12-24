@@ -14,4 +14,11 @@
     padding: 1rem;
     background-color: $color-blush;
   }
+
+  &__preview {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 1rem;
+    object-fit: contain;
+  }
 }
