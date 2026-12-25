@@ -24,10 +24,12 @@ The idea came from the plant's around my house. I wanted to learn how to take ca
   <tr>
     <th>Uploading a Plant Image</th>
     <th>Plant Identification Results</th>
+    <th>Dark Mode</th>
   </tr>
   <tr>
     <td><img src="docs/screenshots/plantImage.png" width="400" alt="Plant upload"></td>
     <td><img src="docs/screenshots/results.png" width="400" alt="Plant identification results"></td>
+    <td><img src="docs/screenshots/darkMode.png" width="400" alt="Dark Mode"></td>
   </tr>
 </table>
 
