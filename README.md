@@ -193,7 +193,7 @@ Interactive API documentation is available at:
 
 http://127.0.0.1:8000/docs
 
-## Engineering Decisions
+## Decisions
 
 - Separation of concerns through modular components, routes,
   schemas, services, and utilities.
@@ -208,21 +208,18 @@ http://127.0.0.1:8000/docs
 ## Limitations
 
 - Currently supports common indoor houseplants only.
-- AI-generated identifications and care recommendations may be inaccurate.
+- AI-generated identifications and care recommendations may be inaccurate as it's subject to Gemini's capabilities.
 - API usage is subject to Gemini's available quota.
 - Uploaded images are transmitted to Google Gemini for analysis
   and are subject to Google's applicable data-use policies.
-- Currently designed to run locally.
 
 ## Future Improvements
 
 - Application-level rate limiting
-- Automated unit and integration testing
 - Improved network and timeout handling
 - Support for additional plant species
 - HEIC image support
 - Plant disease identification
-- Optional deployment
 
 ## Learning Objectives
 
