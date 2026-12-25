@@ -3,7 +3,8 @@
 .plant-result {
   width: 100%;
   max-width: 750px;
-  background-color: $color-white;
+  background-color: var(--color-card);
+  color: var(--color-text);
   border: 6px solid $color-pistachio;
   border-radius: 1.5rem;
   padding: 2rem;
@@ -20,7 +21,7 @@
   }
 
   &__care-card {
-    background-color: $color-pistachio;
+    background-color: var(--color-care-card);
     border-radius: 1rem;
     padding: 1.25rem;
 

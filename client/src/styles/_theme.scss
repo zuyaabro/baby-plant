@@ -1,0 +1,17 @@
+@use "./variables" as *;
+
+:root {
+  --color-background: #{$color-cream};
+  --color-text: #{$color-forest};
+  --color-card: #ffffff;
+  --color-care-card: #{$color-pistachio};
+  --color-button: #{$color-blush};
+}
+
+[data-theme="dark"] {
+  --color-background: #18271e;
+  --color-text: #e5ebdd;
+  --color-card: #24382a;
+  --color-care-card: #34563d;
+  --color-button: #f4b9c5;
+}
