@@ -4,11 +4,15 @@ from utils.image_processing import preprocess_image
 from utils.image_validation import validate_content_type, validate_image_contents, MAX_FILE_SIZE
 from services.plant_analyzer import analyze_plant_image
 from google.genai import errors
+from fastapi import Request
+from utils.rate_limiter import limiter
 
 router = APIRouter()
 
 @router.post("/api/analyze", response_model=AnalysisResponse)
-def analyze_plant(image: UploadFile = File(...)):
+@limiter.limit("3/minute")
+@limiter.limit("15/day")
+def analyze_plant(request: Request, image: UploadFile = File(...)):
     print(f"Image Content Type {image.content_type}")
 
     if not validate_content_type(image.content_type):
