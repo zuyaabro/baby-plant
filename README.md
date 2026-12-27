@@ -1,8 +1,8 @@
 # Baby Plant
 
-A houseplant identification app.
+An AI-powered houseplant identification and care app.
 
-The idea came from the plant's around my house. I wanted to learn how to take care of them better, making instructions easy and accessible.
+The idea for Baby Plant came from the plants around my house. My mother has been collecting houseplants for years, and I wanted to make it easier for her to care for them. I built Baby Plant so that I could upload a photo of a houseplant, identify it, and receive personalized care instructions in seconds.
 
 ## Features
 
