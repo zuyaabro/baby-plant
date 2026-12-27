@@ -4,7 +4,11 @@ import ImageUpload from "./components/ImageUpload/ImageUpload";
 import { useState, useEffect } from "react";
 
 function App() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const savedTheme = localStorage.getItem("theme"); //lazy initialization
+
+    return savedTheme === "dark" ? "dark" : "light";
+  });
 
   function toggleTheme() {
     setTheme(theme === "light" ? "dark" : "light");
@@ -12,6 +16,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme); //save selected theme in browser
   }, [theme]);
 
   return (
