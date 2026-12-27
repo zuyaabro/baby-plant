@@ -215,7 +215,6 @@ http://127.0.0.1:8000/docs
 
 ## Future Improvements
 
-- Application-level rate limiting
 - Improved network and timeout handling
 - Support for additional plant species
 - HEIC image support
