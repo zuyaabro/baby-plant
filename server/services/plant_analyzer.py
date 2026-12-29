@@ -2,6 +2,7 @@ import os
 from google import genai
 from schemas.plant import AnalysisResponse
 import base64
+from google.genai import types
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL")
@@ -9,7 +10,12 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL")
 if not GEMINI_API_KEY or not GEMINI_MODEL:
     raise RuntimeError("Missing Gemini configuration")
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+GEMINI_TIMEOUT_MS = 90_000
+
+client = genai.Client(
+    api_key=GEMINI_API_KEY,
+    http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS)
+)
 
 PLANT_ANALYSIS_PROMPT = """
 You are an indoor houseplant identification expert.

@@ -6,6 +6,11 @@ from services.plant_analyzer import analyze_plant_image
 from google.genai import errors
 from fastapi import Request
 from utils.rate_limiter import limiter
+from google.genai._interactions_errors import (
+    APITimeoutError,
+    APIConnectionError,
+    APIStatusError
+)
 
 router = APIRouter()
 
@@ -52,14 +57,29 @@ def analyze_plant(request: Request, image: UploadFile = File(...)):
     
     try:
         return analyze_plant_image(processed_image)
+    except APITimeoutError:
+        raise HTTPException(
+            status_code=504,
+            detail="Plant analysis timed out. Please try again."
+        )
+    except APIConnectionError:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to connect to the AI service. Please try again later."
+        )
+    
     except ValueError:
         raise HTTPException(
             status_code=502,
             detail="Unable to process the AI response"
         )     
-    except errors.APIError as error:
-        print(error.code)
-        if error.code == 429:
+    except (errors.APIError, APIStatusError) as error:
+        if isinstance(error, APIStatusError):
+            status_code = error.status_code
+        else:
+            status_code = error.code
+
+        if status_code == 429:
             raise HTTPException(
                 status_code=429,
                 detail="AI usage limit reached. Please try again later."
